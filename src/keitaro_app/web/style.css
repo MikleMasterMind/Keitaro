@@ -34,6 +34,7 @@ label { min-width: 0; display: grid; gap: 6px; font-size: .9rem; font-weight: 65
 input, select, button { font: inherit; border-radius: 8px; min-height: 42px; }
 input, select { color: var(--ink); background: #fff; border: 1px solid #aebfbc; width: 100%; min-width: 0; padding: 8px 11px; font-weight: 400; }
 select { appearance: none; padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, #45625d 50%), linear-gradient(135deg, #45625d 50%, transparent 50%); background-position: right 15px center, right 10px center; background-repeat: no-repeat; background-size: 5px 5px; }
+#create-offer { appearance: auto; background-image: none; padding: 4px; }
 button { cursor: pointer; background: white; border: 1px solid #9cb3ae; color: var(--accent); padding: 7px 15px; font-size: .9rem; font-weight: 700; }
 button:hover:not(:disabled) { background: #eaf4f0; }
 button.primary { background: var(--accent); border-color: var(--accent); color: white; }

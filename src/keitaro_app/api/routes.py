@@ -22,9 +22,9 @@ StreamID = Annotated[int, Path(gt=0, description="Keitaro ID of the flow in this
 
 @router.get("/catalogs", response_model=CampaignCatalogs)
 def get_catalogs(request: Request) -> CampaignCatalogs:
-    """Load the domains, campaign groups and traffic sources for the creation form."""
+    """Load the domains, campaign groups, traffic sources and offers for the creation form."""
     tracker = cast(Tracker, request.app.state.tracker)
-    return catalog_options(tracker.catalogs())
+    return catalog_options(tracker.catalogs(), tracker.offers())
 
 
 @router.get("/campaigns", response_model=list[CampaignSummary])

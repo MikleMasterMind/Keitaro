@@ -29,9 +29,6 @@
             <label>Код страны
               <input name="country" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="DE" autocapitalize="characters">
             </label>
-            <label>ID оффера
-              <input name="offer_id" required type="number" min="1" step="1" placeholder="123">
-            </label>
             <label>Домен
               <select name="domain_id" required></select>
             </label>
@@ -41,6 +38,13 @@
             <label class="full">Источник трафика
               <select name="source_id" required></select>
             </label>
+            <label class="full">Поиск оффера
+              <input id="create-offer-search" type="search" placeholder="Начало названия" autocomplete="off">
+            </label>
+            <label class="full">Оффер
+              <select id="create-offer" name="offer_id" size="5" required></select>
+            </label>
+            <p id="create-offer-empty" class="full" role="status" hidden>Офферы не найдены</p>
           </div>
           <div class="actions">
             <button id="create-submit" class="primary" disabled>Создать кампанию</button>

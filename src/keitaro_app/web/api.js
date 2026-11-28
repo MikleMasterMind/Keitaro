@@ -1,6 +1,6 @@
 /**
  * @typedef {{id: number, name: string}} CatalogEntry
- * @typedef {{domains: CatalogEntry[], groups: CatalogEntry[], sources: CatalogEntry[]}} CampaignCatalogs
+ * @typedef {{domains: CatalogEntry[], groups: CatalogEntry[], sources: CatalogEntry[], offers: CatalogEntry[]}} CampaignCatalogs
  * @typedef {{name: string, country: string, offer_id: number, domain_id: number, group_id: number, source_id: number}} CampaignFields
  * @typedef {CampaignFields & {operation_id: string}} CampaignCreate
  * @typedef {{id: number, url: string, operation_id: string}} CampaignCreated

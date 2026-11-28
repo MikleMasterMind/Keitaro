@@ -76,6 +76,7 @@ class CampaignCatalogs(BaseModel):
     domains: list[CatalogEntry] = Field(description="Tracking domains available for a new campaign.")
     groups: list[CatalogEntry] = Field(description="Available campaign groups.")
     sources: list[CatalogEntry] = Field(description="Available traffic sources.")
+    offers: list[CatalogEntry] = Field(description="Active offers available for a new campaign.")
 
 
 class CampaignSummary(CatalogEntry):

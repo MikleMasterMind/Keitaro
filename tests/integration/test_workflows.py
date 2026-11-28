@@ -92,7 +92,10 @@ def test_create_and_editor_entrypoints(system: tuple[TestClient, TrackerStub]) -
     page = client.get("/")
     assert page.status_code == 200 and 'id="save-offers"' in page.text
     assert client.get("/static/editor.js").status_code == 200
-    assert client.get("/api/catalogs").json()["domains"] == [{"id": 8, "name": "clicks.test"}]
+    tracker.offers[14] = {"id": 14, "name": "Disabled offer", "state": "disabled"}
+    catalogs = client.get("/api/catalogs").json()
+    assert catalogs["domains"] == [{"id": 8, "name": "clicks.test"}]
+    assert catalogs["offers"] == [{"id": number, "name": f"Offer {number}"} for number in (11, 12, 13)]
 
     created = client.post("/api/campaigns", json=campaign_request()).json()
     campaign_id = created["id"]

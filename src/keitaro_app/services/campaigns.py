@@ -22,12 +22,12 @@ def enabled(record: Mapping[str, object]) -> bool:
     return record.get("state", "active") == "active"
 
 
-def catalog_options(catalogs: TrackerCatalogs) -> CampaignCatalogs:
+def catalog_options(catalogs: TrackerCatalogs, offers: list[TrackerRecord]) -> CampaignCatalogs:
     """Prepare available Keitaro records for the campaign form's selection lists."""
     return CampaignCatalogs.model_validate(
         {
             key: [{"id": int(item["id"]), "name": item["name"]} for item in items if enabled(item)]
-            for key, items in catalogs.items()
+            for key, items in {**catalogs, "offers": offers}.items()
         }
     )
 

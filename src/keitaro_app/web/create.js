@@ -10,10 +10,32 @@ const submit = element("create-submit", "button");
 const reload = element("reload-catalogs", "button");
 const feedback = element("create-status");
 const link = element("campaign-link", "a");
+const offerSearch = element("create-offer-search", "input");
+const offerSelect = element("create-offer", "select");
+const offerEmpty = element("create-offer-empty");
 const pendingKey = "keitaro.pendingCampaign";
 let loaded = false;
+/** @type {CampaignCatalogs["offers"]} */
+let offers = [];
 /** @type {CampaignCreate | null} */
 let pending = JSON.parse(sessionStorage.getItem(pendingKey) || "null");
+
+/** @param {number | string} selected */
+function showOffers(selected = offerSelect.value) {
+  const prefix = offerSearch.value.trim().toLocaleLowerCase("ru");
+  const matches = offers.filter(offer => offer.name.toLocaleLowerCase("ru").startsWith(prefix));
+  if (!prefix && pending && !offers.some(offer => offer.id === pending?.offer_id)) {
+    matches.push({ id: pending.offer_id, name: "Оффер из предыдущей попытки" });
+  }
+  offerSelect.replaceChildren();
+  for (const offer of matches) {
+    offerSelect.add(new Option(`${offer.name} (#${offer.id})`, String(offer.id)));
+  }
+  offerSelect.value = String(selected);
+  offerEmpty.hidden = matches.length > 0;
+}
+
+offerSearch.addEventListener("input", () => showOffers());
 
 /**
  * Generate a version 4 UUID for a campaign creation request.
@@ -44,11 +66,13 @@ export async function loadCatalogs() {
       if (!(select instanceof HTMLSelectElement)) continue;
       options(select, catalogs[catalog], "Выберите значение", pending?.[field] ?? select.value);
     }
-    for (const field of /** @type {const} */ (["name", "country", "offer_id"])) {
+    for (const field of /** @type {const} */ (["name", "country"])) {
       const input = form.elements.namedItem(field);
       if (pending && input instanceof HTMLInputElement && !input.value) input.value = String(pending[field]);
     }
-    loaded = Object.values(catalogs).every(items => items.length);
+    offers = catalogs.offers;
+    showOffers(pending?.offer_id ?? offerSelect.value);
+    loaded = fields.every(([, catalog]) => catalogs[catalog].length) && (offers.length > 0 || pending !== null);
     status(feedback, loaded ? "" : "Один или несколько справочников пусты.", !loaded);
   } catch (error) {
     loaded = false;
@@ -93,6 +117,7 @@ form.addEventListener("submit", async event => {
     sessionStorage.removeItem(pendingKey);
     pending = null;
     form.reset();
+    showOffers("");
     status(feedback, `Кампания #${result.id} создана.`);
     link.href = result.url;
     link.textContent = result.url;
