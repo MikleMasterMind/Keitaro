@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кампании · Keitaro</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a href="#create" class="brand" aria-label="Keitaro">Keitaro<span aria-hidden="true">.</span></a>
+      <nav aria-label="Разделы">
+        <a href="#create" data-screen="create">Создание кампании</a>
+        <a href="#editor" data-screen="editor">Редактор офферов</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="create" aria-labelledby="create-title">
+      <h1 id="create-title">Создать кампанию</h1>
+      <div class="create-layout">
+        <form id="create-form" class="panel">
+          <div class="fields">
+            <label class="full">Название кампании
+              <input name="name" required maxlength="255" autocomplete="off">
+            </label>
+            <label>Код страны
+              <input name="country" required maxlength="2" pattern="[A-Za-z]{2}" placeholder="DE" autocapitalize="characters">
+            </label>
+            <label>ID оффера
+              <input name="offer_id" required type="number" min="1" step="1" placeholder="123">
+            </label>
+            <label>Домен
+              <select name="domain_id" required></select>
+            </label>
+            <label>Группа
+              <select name="group_id" required></select>
+            </label>
+            <label class="full">Источник трафика
+              <select name="source_id" required></select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="create-submit" class="primary" disabled>Создать кампанию</button>
+            <button id="reload-catalogs" type="button" hidden>Обновить справочники</button>
+          </div>
+          <p id="create-status" role="status" hidden></p>
+          <a id="campaign-link" class="result" target="_blank" rel="noopener noreferrer" hidden></a>
+        </form>
+
+        <aside class="panel routes" aria-labelledby="route-title">
+          <h2 id="route-title">Маршрутизация</h2>
+          <dl>
+            <div><dt>Выбранная страна</dt><dd>Google</dd></div>
+            <div><dt>Остальной трафик</dt><dd>Выбранный оффер</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="editor" aria-labelledby="editor-title" hidden>
+      <h1 id="editor-title">Редактор офферов</h1>
+      <div class="panel editor-select">
+        <label>Кампания<select id="campaign-select"></select></label>
+        <label>Поток<select id="stream-select"></select></label>
+        <button id="reload-streams" type="button">Обновить</button>
+      </div>
+      <p id="editor-status" role="status" hidden></p>
+
+      <div id="stream-card" class="panel stream" hidden>
+        <div class="stream-head">
+          <div>
+            <h2 id="stream-name"></h2>
+            <p id="stream-status"></p>
+          </div>
+          <div class="clicks">
+            <span id="click-label">Клики за сегодня</span>
+            <strong id="click-count" aria-labelledby="click-label"></strong>
+          </div>
+        </div>
+        <p id="read-only" class="read-only" hidden>У этого потока нет схемы офферов.</p>
+        <div id="offer-controls" hidden>
+          <form id="add-form" class="add">
+            <label>Оффер<select id="offer-select" required></select></label>
+            <button id="add-offer" type="submit">Добавить</button>
+          </form>
+          <div id="offer-table" class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Оффер</th><th scope="col">Доля</th><th scope="col">Статус</th><th scope="col">Действие</th></tr></thead>
+              <tbody id="offer-rows"></tbody>
+            </table>
+          </div>
+          <div class="actions editor-actions">
+            <button id="save-offers" type="button" class="primary">Сохранить в Keitaro</button>
+            <button id="cancel-offers" type="button">Отменить</button>
+            <span id="draft-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

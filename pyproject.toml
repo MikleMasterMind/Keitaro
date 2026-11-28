@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keitaro-wrapper"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.16,<2",
+    "fastapi>=0.115,<1",
+    "httpx>=0.27,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pycountry>=24",
+    "python-dotenv>=1,<2",
+    "SQLAlchemy>=2,<3",
+    "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+lint = ["ruff>=0.17.6,<0.18"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["keitaro_app*"]
+
+[tool.setuptools.package-data]
+keitaro_app = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = [
+    'ignore:^Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead\.$:starlette.exceptions.StarletteDeprecationWarning',
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["ANN", "B", "E4", "E7", "E9", "F", "I", "UP"]
