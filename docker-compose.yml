@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    environment:
+      KEITARO_URL: ${KEITARO_URL}
+      KEITARO_API_KEY: ${KEITARO_API_KEY}
+      KEITARO_REPORT_TIMEZONE: ${KEITARO_REPORT_TIMEZONE:-Europe/Moscow}
+      DATABASE_URL: postgresql+psycopg://keitaro:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/keitaro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: keitaro
+      POSTGRES_USER: keitaro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "keitaro", "-d", "keitaro"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    volumes:
+      - postgres_data:/var/lib/postgresql
+
+volumes:
+  postgres_data:
